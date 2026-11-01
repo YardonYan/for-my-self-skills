@@ -2,6 +2,32 @@
 
 All notable changes to the public skill set. Each skill has its own section so changes stay traceable.
 
+## 2026-11-01
+
+### proactive-agent-design 新增（第 18 个技能）
+
+- 中文：新增 `proactive-agent-design`，把主动型 Agent 的系统设计方法独立成技能。核心是一句话：Agent 的能力上限是模型，可用上限是人的注意力。六步流程按决策面切：注意力预算、领域模型、三层准入、工单生命周期、提示词纪律、故障恢复。
+- English: Added `proactive-agent-design`, a standalone skill for designing proactive agent systems. The premise is one line: an agent's capability ceiling is the model, its usable ceiling is human attention. Six steps cut along decision surfaces: attention budget, domain model, three-layer admission, ticket lifecycle, prompt discipline, failure recovery.
+- 中文：注意力预算给出算账口径与三档打扰标准（结果可用 / 必须人动 / 真做不了），其余情形一律禁发，附 100 字上限、30 词路由备注与删句检验法。领域模型列八个概念的定义与规则，另附十二个明确否决的概念及理由，这一栏比概念本身更有用。
+- English: The attention budget supplies a cost ledger and three tiers of interruption (usable result / needs a person / truly impossible), with everything else banned outright, plus the 100-word cap, the 30-word routing note and the delete-a-sentence test. The domain model lists eight concepts with their rules and twelve explicitly rejected concepts with reasons; that second table is more useful than the first.
+- 中文：授权拆成三层（谁能发起、依据多硬、能到哪为止），准入矩阵按「白名单 × 是否点名」分格，三档放权 `off` / `observe` / `auto` 给出过渡带；工单七阶段按「在等谁」定义，另附并发额度、后台作业上限、结束条件与重启对账清单。
+- English: Authorization splits into three layers (who may start, how strong the basis, how far it may go), the admission matrix keys on allowlist by mention, and the three modes `off` / `observe` / `auto` provide the intermediate band. The seven ticket stages are keyed on who is being waited for, with concurrency slots, background-work limits, completion rules and a restart reconciliation checklist.
+- 中文：提示词部分给出三段可直接改用的模板（沟通规则、任务范围、交付要求），并写明冲突时的优先级：工具强制 > 内置规则 > 命中规则 > 团队段落 > 外部文本。
+- English: The prompt section ships three ready-to-use sections (communication, ticket scope, delivery requirements) and states precedence under conflict: tool enforcement, then built-in rules, then matched rules, then team sections, then outside text.
+- 中文：方法提炼自 DeepSeek Harness 团队 2026-10-31 开源的 `dsh-superagent`（MIT）及配套文章，未复制原文。三处重构：实现细节换成飞书、企业微信、内部业务系统的口径；补入「人机争抢并发额度」「策略变更不撤销已发授权」两条原文档未展开的判断；提示词纪律从 GitHub 评论场景改写为 IM 与工单双场景。
+- English: Distilled from `dsh-superagent` (MIT), open-sourced by the DeepSeek Harness team on 2026-10-31, and its companion article; no original text was copied. Three adaptations: implementations reworded for Feishu, WeCom and internal business systems; two judgements the originals leave implicit were added (people get their own concurrency slot, a policy change never revokes a granted mandate); prompt discipline was moved from GitHub review threads to both IM and ticket contexts.
+- 中文：新增 `proactive-agent-design/` 四件套（`SKILL.md`、`README.md`、`README.en.md`、`LICENSE`），附 `references/` 六篇与 `.skill-metadata.yaml` 四个示例。根 `README.md` 与 `README.en.md` 的技能数 17 改为 18，工程流程与质量分类 6 改为 7，分类表、目录表、Skills 详情区、仓库结构图、兼容性表同步挂入口。
+- English: Added the four-file set under `proactive-agent-design/` (`SKILL.md`, `README.md`, `README.en.md`, `LICENSE`), with six files under `references/` and four examples in `.skill-metadata.yaml`. Root `README.md` and `README.en.md` moved from 17 to 18 skills and from 6 to 7 in the Engineering Workflow and Quality group; the group table, catalog table, Skills detail section, repository layout diagram and compatibility table are cross-linked.
+
+### 配图与既有不一致修正
+
+- 中文：`tools/gen_assets.py` 的分类数据加入新技能，重跑生成四张配图：封面改为 18 本书脊、顶部色带按 4 / 4 / 7 / 3 切分，选型流程图同步出现新技能。封面书脊数的说明文案原先硬编码为 17，改为跟随总数变量，避免每次加技能都要手改。
+- English: Added the new skill to the group data in `tools/gen_assets.py` and regenerated the four visuals: the cover now shows 18 spines with the top band split 4 / 4 / 7 / 3, and the selection flowchart includes the new skill. The spine count in the cover description was hardcoded at 17 and now follows the total variable, so adding a skill no longer requires a manual edit there.
+- 中文：修正许可清单漏列。中英 README 的 License 章节原先写「15 个原创 Skill」，实际已是 16 个——上个版本新增 `skill-authoring` 时只更新了技能总数，没同步这份列表。本次随新增一并补齐为 17 个。
+- English: Fixed a missing entry in the license list. Both READMEs said "15 original skills" when the real count was already 16: the previous release added `skill-authoring` and updated the skill total but not this list. It now reads 17, including the new skill.
+- 中文：修正封面文案与仓库协议不符。封面顶行原写 `MIT`，而仓库根 `LICENSE` 与每个技能目录内均为 Apache-2.0，改为 `APACHE-2.0`。
+- English: Fixed a licence mismatch on the cover. The top line read `MIT` while the root `LICENSE` and every skill folder are Apache-2.0; it now reads `APACHE-2.0`.
+
 ## 2026-10-31
 
 ### 仓库配图与 About 更新

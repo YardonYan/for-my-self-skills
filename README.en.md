@@ -2,13 +2,13 @@
 
 [中文](./README.md) · **English**
 
-<img src="./assets/cover.svg" alt="Yardon Skills cover: 17 skills in four groups, with 17 book spines on the right" width="100%">
+<img src="./assets/cover.svg" alt="Yardon Skills cover: 18 skills in four groups, with 18 book spines on the right" width="100%">
 
 # Yardon Skills
 
-#### Seventeen Agent Skills I use and maintain in real projects
+#### Eighteen Agent Skills I use and maintain in real projects
 
-[![Skills](https://img.shields.io/badge/Skills-17-10B981?style=flat-square)](#catalog)
+[![Skills](https://img.shields.io/badge/Skills-18-10B981?style=flat-square)](#catalog)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-8B5CF6?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/badge/License-Apache--2.0-D97706?style=flat-square)](#license)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-D97706?style=flat-square&logo=anthropic&logoColor=white)](#compatibility)
@@ -29,10 +29,10 @@ Grouped by where the skill sits in your work, four categories, one skill each. S
 |---|---|---|
 | [Web and Frontend](#web-and-frontend) | Produce interfaces, or fix what is visibly broken in them. Page specs, visual design, mobile sizing, plus rendering-layer debugging for Markdown and SSE. | 4 |
 | [Documents and Delivery](#documents-and-delivery) | Turn content into a file someone else can just open: conversions keep fidelity, decks read clearly, publishing lands intact. | 4 |
-| [Engineering Workflow and Quality](#engineering-workflow-and-quality) | Own how the work gets done and whether it is right. Requirement-to-design flow, review standards, parallel task orchestration, document merge adjudication, research and distillation for building skills, and how lessons persist. | 6 |
+| [Engineering Workflow and Quality](#engineering-workflow-and-quality) | Own how the work gets done and whether it is right. Requirement-to-design flow, review standards, parallel task orchestration, document merge adjudication, how to build a skill, system design for proactive agents, and how lessons persist. | 7 |
 | [Writing and Expression](#writing-and-expression) | Turn thinking into something a person reads clearly and a model executes precisely. | 3 |
 
-<img src="./assets/category-bar.svg" alt="Composition by group: Web and Frontend 4, Documents and Delivery 4, Engineering Workflow and Quality 6, Writing and Expression 3" width="100%">
+<img src="./assets/category-bar.svg" alt="Composition by group: Web and Frontend 4, Documents and Delivery 4, Engineering Workflow and Quality 7, Writing and Expression 3" width="100%">
 
 Not sure which group your task falls into? Walk it by output:
 
@@ -64,7 +64,7 @@ Turn content into a file someone else can just open: conversions keep fidelity, 
 
 ### Engineering Workflow and Quality
 
-Own how the work gets done and whether it is right. Requirement-to-design flow, review standards, parallel task orchestration, document merge adjudication, and how lessons persist.
+Own how the work gets done and whether it is right. Requirement-to-design flow, review standards, parallel task orchestration, document merge adjudication, how to build a skill, system design for proactive agents, and how lessons persist.
 
 | Skill | One-liner | Tags | Docs |
 |---|---|---|---|
@@ -73,6 +73,7 @@ Own how the work gets done and whether it is right. Requirement-to-design flow, 
 | [task-skill-orchestrator](./task-skill-orchestrator/) | Turn a complex request into a dependency-aware DAG and dispatch it in parallel waves to sub-agents | `orchestration` `dag` `multi-agent` | [中文](./task-skill-orchestrator/README.md) · [EN](./task-skill-orchestrator/README.en.md) |
 | [merge-dev-docs](./merge-dev-docs/) | Merge two sets of dev docs by adjudicating conflicts, not summarizing | `documentation` `conflict-matrix` `adr` | [中文](./merge-dev-docs/README.md) · [EN](./merge-dev-docs/README.en.md) |
 | [skill-authoring](./skill-authoring/) | Research and distillation for building skills: six lanes, triple filter, failure fallback table | `skill-authoring` `research` `distillation` `quality-gate` | [中文](./skill-authoring/README.md) · [EN](./skill-authoring/README.en.md) |
+| [proactive-agent-design](./proactive-agent-design/) | Six-step system design for proactive agents: attention budget, three-layer admission, ticket stages | `proactive-agent` `agent-architecture` `human-attention` | [中文](./proactive-agent-design/README.md) · [EN](./proactive-agent-design/README.en.md) |
 | [self-improving-agent](./self-improving-agent/) | Turn corrections, failures and knowledge gaps into project rules or a new skill | `learnings` `memory` `retrospective` | [中文](./self-improving-agent/README.md) · [EN](./self-improving-agent/README.en.md) |
 
 ### Writing and Expression
@@ -320,7 +321,7 @@ Docs: [中文](./wechat-mp-publish/README.md) · [English](./wechat-mp-publish/R
 
 ### Engineering Workflow and Quality
 
-Own how the work gets done and whether it is right. Requirement-to-design flow, review standards, parallel task orchestration, document merge adjudication, and how lessons persist.
+Own how the work gets done and whether it is right. Requirement-to-design flow, review standards, parallel task orchestration, document merge adjudication, how to build a skill, system design for proactive agents, and how lessons persist.
 
 <details>
 <summary><b>code-review</b> — Audit and fix are separate. Review produces an issue list and changes nothing.</summary>
@@ -450,6 +451,32 @@ Docs: [中文](./skill-authoring/README.md) · [English](./skill-authoring/READM
 </details>
 
 <details>
+<summary><b>proactive-agent-design</b> — An agent's capability ceiling is the model. Its usable ceiling is human attention.</summary>
+
+**What it solves:** Agents that start work on their own fail in a handful of ways, none of them in the code. Too noisy: one message on start, one midway, one per hiccup, until people mute the channel and the system stops being read. Too soft: it asks about everything and the human becomes a confirmation button. Too wild: a passing remark in a group chat is treated as a requirement and lands on production, or context delivery is mistaken for permission. Crossed wires: two tasks in flight, replies land in the wrong thread. No recovery: after a restart it reopens pull requests, sends messages twice, or stalls quietly. Not one of these is fixed by editing prompts.
+
+**When to use it:** Designing an agent that picks up work on its own, cutting notifications from a noisy one, setting permission boundaries so it cannot touch production, isolating contexts when several tasks run in parallel, making state survive a restart, or choosing an architecture before rolling agents out across teams.
+
+**What is inside:** The six-step flow (attention budget / domain model / three-layer admission / ticket stages / prompt discipline / failure recovery), five rules, six anti-patterns, eight concepts with their rules, twelve rejected concepts, the admission matrix and three modes, the seven-stage table, three ready-to-use prompt sections (communication, ticket scope, delivery requirements), the effect queue and the restart reconciliation checklist.
+
+**Boundaries:** Covers how to build the system, not which work is worth automating (a business call). Does not rewrite prompts (use prompt-optimizer), write skills (skill-authoring) or orchestrate skills inside one task (task-skill-orchestrator). Does not raise model accuracy; it bounds the damage of a wrong call.
+
+**Example triggers:**
+
+```
+Design an agent that picks up work in our team chat — start by defining when it may interrupt someone.
+My agent is too noisy. Cut the notifications using the attention budget.
+How do I keep the agent from touching production?
+State is a mess after every restart. Design the recovery.
+```
+
+**Tags:** `proactive-agent` `agent-architecture` `human-attention` `agent-governance` `authorization`
+
+Docs: [中文](./proactive-agent-design/README.md) · [English](./proactive-agent-design/README.en.md)
+
+</details>
+
+<details>
 <summary><b>self-improving-agent</b> — Log every correction, failure and knowledge gap into `.learnings/`; promote the recurring ones into rules.</summary>
 
 **What it solves:** An agent forgets everything between sessions, so the same trap gets hit next week — the lesson lived only in one conversation. This skill turns "remember that" into a structured, searchable, closable action: three ledger files for lessons, failures and missing features, each entry carrying an ID, priority, status and area, related entries linked with `See Also`, and patterns past the threshold compressed into one preventive rule in the project rules file.
@@ -568,6 +595,7 @@ Docs: [中文](./prompt-optimizer/README.md) · [English](./prompt-optimizer/REA
 | task-skill-orchestrator | OpenClaw `sessions_spawn` + 5 sub-agents | Other platforms need a custom dispatch layer |
 | merge-dev-docs | Node.js >= 20 (scripts only) | Rules and templates work without Node |
 | skill-authoring | None | Reference-only; no scripts, no network tools required |
+| proactive-agent-design | None | Any tool that supports Agent Skills |
 | self-improving-agent | None | Needs a writable `.learnings/` in the project |
 | tech-blog-generator | None | Any Agent Skills-compatible tool |
 | yardon-writer | None | Chinese longform writing |
@@ -615,7 +643,7 @@ for-my-self-skills/
 │   ├── assets/               colour themes
 │   └── scripts/              wmp.py (convert / check / push / doctor)
 │
-│   ── Engineering Workflow and Quality (6) ──
+│   ── Engineering Workflow and Quality (7) ──
 ├── code-review/
 ├── dev-workflow/
 │   ├── SKILL.md
@@ -627,6 +655,9 @@ for-my-self-skills/
 │   └── scripts/              claim-index.cjs
 ├── skill-authoring/
 │   └── SKILL.md              research lanes, triple filter, fallback table, six-question audit
+├── proactive-agent-design/
+│   ├── SKILL.md              six-step flow, five rules, six anti-patterns
+│   └── references/           attention budget, domain model, admission, lifecycle, prompts, recovery
 ├── self-improving-agent/
 │
 └── Writing and Expression (3)
@@ -647,7 +678,7 @@ This public repo contains only the 16 public skills. Personal context, private s
 
 The root [LICENSE](./LICENSE) is Apache-2.0; [NOTICE](./NOTICE) documents the third-party exception.
 
-Fifteen original skills are Apache-2.0: html-skill-effectiveness, markdown-renderer-fix, mobile-design-spec, task-skill-orchestrator, tech-blog-generator, yardon-writer, code-review, self-improving-agent, md-to-docx, html-to-pdf, prompt-optimizer, dev-workflow, merge-dev-docs, slides-workflow and wechat-mp-publish. Each folder includes a `LICENSE` file.
+Seventeen original skills are Apache-2.0: html-skill-effectiveness, markdown-renderer-fix, mobile-design-spec, task-skill-orchestrator, tech-blog-generator, yardon-writer, code-review, self-improving-agent, md-to-docx, html-to-pdf, prompt-optimizer, dev-workflow, merge-dev-docs, slides-workflow, wechat-mp-publish, skill-authoring and proactive-agent-design. Each folder includes a `LICENSE` file.
 
 `html-designer__skillhub` is a third-party skill collected from SkillHub. It does not include a separate LICENSE file; check the original source and its license before reuse or redistribution.
 
@@ -670,7 +701,7 @@ Per-skill changes are recorded in [CHANGELOG.md](./CHANGELOG.md).
 
 [Apache-2.0 License](./LICENSE) · free to use / modify / redistribute with copyright and license notices
 
-Fifteen original skills are Apache-2.0; `html-designer__skillhub` is a third-party skill — see its folder and original source for licensing.
+Seventeen original skills are Apache-2.0; `html-designer__skillhub` is a third-party skill — see its folder and original source for licensing.
 
 Made by [@YardonYan](https://github.com/YardonYan)
 

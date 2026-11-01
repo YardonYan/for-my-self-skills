@@ -60,6 +60,7 @@ CATS = [
             "task-skill-orchestrator",
             "merge-dev-docs",
             "skill-authoring",
+            "proactive-agent-design",
             "self-improving-agent",
         ],
     },
@@ -164,7 +165,7 @@ def cover():
         x += w
 
     # 左栏
-    b.append(t(80, 210, "AGENT SKILLS  ·  MIT  ·  2026", 12, ON_DARK_MUTED, MONO, ls="0.16em"))
+    b.append(t(80, 210, "AGENT SKILLS  ·  APACHE-2.0  ·  2026", 12, ON_DARK_MUTED, MONO, ls="0.16em"))
     b.append(t(78, 306, "Yardon Skills", 76, ON_DARK, SERIF, 500, ls="-0.025em"))
     b.append(t(80, 358, f"{TOTAL} 个在真实项目里用过、整理出来的技能", 23, "#D5D9E0"))
     b.append(t(80, 392, "按用途分四类，装进任何支持 Agent Skills 的助手", 17, ON_DARK_MUTED))
@@ -197,7 +198,7 @@ def cover():
     return svg(
         W, H, "Yardon Skills 封面",
         f"深色封面，标题 Yardon Skills，副标题 {TOTAL} 个技能分四类；"
-        "右侧为 17 本等高的书脊，按四类着色。",
+        f"右侧为 {TOTAL} 本等高的书脊，按四类着色。",
         b,
     )
 

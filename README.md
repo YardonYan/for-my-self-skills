@@ -2,13 +2,13 @@
 
 **中文** · [English](./README.en.md)
 
-<img src="./assets/cover.svg" alt="Yardon Skills 封面：17 个技能分四类，右侧为 17 本书脊示意" width="100%">
+<img src="./assets/cover.svg" alt="Yardon Skills 封面：18 个技能分四类，右侧为 18 本书脊示意" width="100%">
 
 # Yardon Skills
 
-#### 17 个在真实项目里用过、整理出来的 Agent Skills
+#### 18 个在真实项目里用过、整理出来的 Agent Skills
 
-[![Skills](https://img.shields.io/badge/Skills-17-10B981?style=flat-square)](#目录)
+[![Skills](https://img.shields.io/badge/Skills-18-10B981?style=flat-square)](#目录)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-8B5CF6?style=flat-square)](#兼容性)
 [![License](https://img.shields.io/badge/License-Apache--2.0-D97706?style=flat-square)](#license)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-compatible-D97706?style=flat-square&logo=anthropic&logoColor=white)](#兼容性)
@@ -29,10 +29,10 @@
 |---|---|---|
 | [网页与前端](#网页与前端) | 产出界面，或修界面上看得见的问题。写页面的规范、视觉与移动端适配，以及 Markdown、SSE 这类渲染层的排错。 | 4 |
 | [文档与交付](#文档与交付) | 把内容变成别人能直接打开的文件：转换要保真，演示要能看懂，发布要落到位。 | 4 |
-| [工程流程与质量](#工程流程与质量) | 管怎么做，也管做得对不对。从需求到设计的流程、代码审查标准、任务并行编排、文档合并裁决、造 Skill 的调研与提炼方法，以及经验怎么沉淀下来。 | 6 |
+| [工程流程与质量](#工程流程与质量) | 管怎么做，也管做得对不对。从需求到设计的流程、代码审查标准、任务并行编排、文档合并裁决、造 Skill 的方法、主动型 Agent 的系统设计，以及经验怎么沉淀下来。 | 7 |
 | [写作与表达](#写作与表达) | 把想法写成别人能准确读懂、模型能准确执行的东西。 | 3 |
 
-<img src="./assets/category-bar.svg" alt="四类构成：网页与前端 4、文档与交付 4、工程流程与质量 6、写作与表达 3" width="100%">
+<img src="./assets/category-bar.svg" alt="四类构成：网页与前端 4、文档与交付 4、工程流程与质量 7、写作与表达 3" width="100%">
 
 不知道手上这个任务归哪类，先按产出走一遍：
 
@@ -64,7 +64,7 @@
 
 ### 工程流程与质量
 
-管怎么做，也管做得对不对。从需求到设计的流程、代码审查标准、任务并行编排、文档合并裁决、造 Skill 的调研与提炼方法，以及经验怎么沉淀下来。
+管怎么做，也管做得对不对。从需求到设计的流程、代码审查标准、任务并行编排、文档合并裁决、造 Skill 的方法、主动型 Agent 的系统设计，以及经验怎么沉淀下来。
 
 | Skill | 一句话 | 标签 | 文档 |
 |---|---|---|---|
@@ -73,6 +73,7 @@
 | [task-skill-orchestrator](./task-skill-orchestrator/) | 把复杂任务拆成依赖 DAG，分波次并行给多个 Sub Agent | `orchestration` `dag` `multi-agent` | [中文](./task-skill-orchestrator/README.md) · [EN](./task-skill-orchestrator/README.en.md) |
 | [merge-dev-docs](./merge-dev-docs/) | 两套开发文档合并：裁决冲突而不是摘要融合 | `documentation` `conflict-matrix` `adr` | [中文](./merge-dev-docs/README.md) · [EN](./merge-dev-docs/README.en.md) |
 | [skill-authoring](./skill-authoring/) | 造 Skill 的调研与提炼：六路调研、三重验证、失败降级表 | `skill-authoring` `research` `distillation` `quality-gate` | [中文](./skill-authoring/README.md) · [EN](./skill-authoring/README.en.md) |
+| [proactive-agent-design](./proactive-agent-design/) | 主动型 Agent 的六步系统设计：注意力预算、三层准入、工单状态机 | `proactive-agent` `agent-architecture` `human-attention` | [中文](./proactive-agent-design/README.md) · [EN](./proactive-agent-design/README.en.md) |
 | [self-improving-agent](./self-improving-agent/) | 把纠正、报错与知识缺口沉淀成项目规则或新 Skill | `learnings` `memory` `retrospective` | [中文](./self-improving-agent/README.md) · [EN](./self-improving-agent/README.en.md) |
 
 ### 写作与表达
@@ -450,6 +451,32 @@ Markdown 里的 Mermaid 不显示，代码块也没有高亮。
 </details>
 
 <details>
+<summary><b>proactive-agent-design</b> — Agent 的能力上限是模型，可用上限是人的注意力。</summary>
+
+**解决什么**：会自己开工的 Agent 失败方式高度集中，而且都不在代码层。太吵：开工报一次、中途报一次、小问题报一次，人被通知淹没后直接关掉，系统等于没接。太软：什么都问人，人变成它的确认按钮。太野：群里随口一句讨论被当成需求，直接动了生产；或者上下文送到了就默认有权限。串台：两个任务并行，回复发错线程。崩了不会恢复：重启后重复提 PR、重复发消息，或者安静地卡死。这五类没有一类能靠改提示词解决。
+
+**什么时候用**：要设计一个能自己接活的 Agent、Agent 太吵要砍通知、要定权限边界不让它乱动生产、多任务并行上下文串台、重启后状态对不上、企业里要铺好几个 Agent 时的架构选型。
+
+**内含**：六步设计流程（注意力预算 / 领域模型 / 三层准入 / 工单状态机 / 提示词纪律 / 故障恢复）、五条铁律、六个反模式、八个概念的定义与规则、十二个被否决的概念、准入矩阵与三档放权、七阶段状态表、三段可直接改用的提示词（沟通规则 / 任务范围 / 交付要求）、副作用队列与重启对账清单。
+
+**边界**：只管系统怎么搭，不管哪些活值得自动化（业务判断）；不做提示词改写（走 prompt-optimizer）、不做单技能写作（走 skill-authoring）、不做任务内多技能编排（走 task-skill-orchestrator）；不提升模型判断准确率，只保证判错了不至于造成损失。
+
+**示例触发**：
+
+```
+帮我设计一个能在群里自己接活的 Agent，先算清什么情况才值得打扰人。
+我的 Agent 太吵了，按注意力预算帮我砍掉多余通知。
+怎么控制 Agent 的权限边界，不让它越权动生产。
+Agent 重启后状态全乱，帮我设计故障恢复。
+```
+
+**标签**：`proactive-agent` `agent-architecture` `human-attention` `agent-governance` `authorization`
+
+文档：[中文](./proactive-agent-design/README.md) · [English](./proactive-agent-design/README.en.md)
+
+</details>
+
+<details>
 <summary><b>self-improving-agent</b> — 每次纠正、报错、知识缺口都写进 `.learnings/`，反复出现的模式提升成规则。</summary>
 
 **解决什么**：AI 每开一个新会话就失忆一次，同一个坑今天踩完明天还踩，因为教训只留在这次对话里。这个 Skill 把「记录」变成有格式、可检索、有闭环的动作：三个账本文件分管经验、报错与缺失功能，每条带 ID、优先级、状态与领域标签，同类问题用 `See Also` 关联，复发达阈值时压缩成一句预防式规则写进项目规则文件。
@@ -567,6 +594,7 @@ AI 没理解我的意思，帮我把这个需求写清楚。
 | dev-workflow | 无 | 可选配合 code-review 使用 |
 | task-skill-orchestrator | OpenClaw `sessions_spawn` + 5 类 Sub Agent | 其他平台需替换派发层 |
 | merge-dev-docs | Node.js >= 20（仅脚本） | 只读规则与模板不需要 Node |
+| proactive-agent-design | 无 | 任何支持 Agent Skills 的工具 |
 | self-improving-agent | 无 | 需要项目内可写 `.learnings/` |
 | tech-blog-generator | 无 | 任何支持 Agent Skills 的工具 |
 | yardon-writer | 无 | 中文长文场景 |
@@ -614,7 +642,7 @@ for-my-self-skills/
 │   ├── assets/               主题配色
 │   └── scripts/              wmp.py（convert / check / push / doctor）
 │
-│   ── 工程流程与质量（6）──
+│   ── 工程流程与质量（7）──
 ├── code-review/
 ├── dev-workflow/
 │   ├── SKILL.md
@@ -626,6 +654,9 @@ for-my-self-skills/
 │   └── scripts/              claim-index.cjs
 ├── skill-authoring/
 │   └── SKILL.md              调研维度、三重验证、失败降级表、六问审计
+├── proactive-agent-design/
+│   ├── SKILL.md              六步设计流程、五条铁律、六个反模式
+│   └── references/           注意力预算、领域模型、三层准入、工单生命周期、提示词纪律、故障恢复
 ├── self-improving-agent/
 │
 └── 写作与表达（3）
@@ -646,7 +677,7 @@ for-my-self-skills/
 
 仓库根目录的 [LICENSE](./LICENSE) 是 Apache-2.0；[NOTICE](./NOTICE) 说明第三方例外。
 
-15 个原创 Skill 使用 Apache-2.0：html-skill-effectiveness、markdown-renderer-fix、mobile-design-spec、task-skill-orchestrator、tech-blog-generator、yardon-writer、code-review、self-improving-agent、md-to-docx、html-to-pdf、prompt-optimizer、dev-workflow、merge-dev-docs、slides-workflow、wechat-mp-publish。每个目录内附 `LICENSE`。
+17 个原创 Skill 使用 Apache-2.0：html-skill-effectiveness、markdown-renderer-fix、mobile-design-spec、task-skill-orchestrator、tech-blog-generator、yardon-writer、code-review、self-improving-agent、md-to-docx、html-to-pdf、prompt-optimizer、dev-workflow、merge-dev-docs、slides-workflow、wechat-mp-publish、skill-authoring、proactive-agent-design。每个目录内附 `LICENSE`。
 
 `html-designer__skillhub` 是从 SkillHub 收集的第三方 Skill，目录内没有独立 LICENSE 文件；复用或再分发前请核对原始来源与许可。
 
@@ -669,7 +700,7 @@ Issue 和 PR 都欢迎。为了让每个 Skill 的变更可追溯，约定：
 
 [Apache-2.0 License](./LICENSE) · 自由使用 / 修改 / 再分发（保留版权与许可声明）
 
-15 个原创 Skill 使用 Apache-2.0；`html-designer__skillhub` 为第三方 Skill，许可见其目录与原始来源。
+17 个原创 Skill 使用 Apache-2.0；`html-designer__skillhub` 为第三方 Skill，许可见其目录与原始来源。
 
 Made by [@YardonYan](https://github.com/YardonYan)
 
