@@ -34,7 +34,7 @@ Four signals that you need this: two pieces of work are advancing in the same th
 | Step | What you do | Key output |
 |---|---|---|
 | 1 | Set the attention budget | The list of situations that justify interrupting someone |
-| 2 | Draw the domain model | Boundaries of eight concepts, plus the concepts you deliberately reject |
+| 2 | Draw the domain model | Boundaries of eleven concepts, plus the concepts you deliberately reject |
 | 3 | Define three-layer admission | Who may start work / how strong the basis is / how far it may go, plus three modes |
 | 4 | Define the ticket lifecycle | One stage table keyed on who it is waiting for |
 | 5 | Write the prompts | Role separation, outbound wording, honest delivery |
@@ -55,7 +55,7 @@ The minimum useful set is steps 1, 3 and 5. The domain model and stage table onl
 | File | What is inside |
 |---|---|
 | `references/01-attention-budget.md` | Cost ledger, three tiers of interruption, concrete limits, the delete-a-sentence test, panel principles |
-| `references/02-domain-model.md` | Eight concepts with their rules, twelve rejected concepts, three invariants |
+| `references/02-domain-model.md` | Eleven concepts with their rules, twelve rejected concepts, three invariants |
 | `references/03-authorization.md` | Three-layer admission, the admission matrix, three modes, policy versions and revalidation on resume |
 | `references/04-ticket-lifecycle.md` | Seven-stage table, concurrency and slots, background work, completion, retry and pause |
 | `references/05-prompt-discipline.md` | Role separation, outbound wording rules, three ready-to-use prompt sections, precedence and override versioning |

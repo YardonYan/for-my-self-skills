@@ -8,8 +8,8 @@ All notable changes to the public skill set. Each skill has its own section so c
 
 - 中文：新增 `proactive-agent-design`，把主动型 Agent 的系统设计方法独立成技能。核心是一句话：Agent 的能力上限是模型，可用上限是人的注意力。六步流程按决策面切：注意力预算、领域模型、三层准入、工单生命周期、提示词纪律、故障恢复。
 - English: Added `proactive-agent-design`, a standalone skill for designing proactive agent systems. The premise is one line: an agent's capability ceiling is the model, its usable ceiling is human attention. Six steps cut along decision surfaces: attention budget, domain model, three-layer admission, ticket lifecycle, prompt discipline, failure recovery.
-- 中文：注意力预算给出算账口径与三档打扰标准（结果可用 / 必须人动 / 真做不了），其余情形一律禁发，附 100 字上限、30 词路由备注与删句检验法。领域模型列八个概念的定义与规则，另附十二个明确否决的概念及理由，这一栏比概念本身更有用。
-- English: The attention budget supplies a cost ledger and three tiers of interruption (usable result / needs a person / truly impossible), with everything else banned outright, plus the 100-word cap, the 30-word routing note and the delete-a-sentence test. The domain model lists eight concepts with their rules and twelve explicitly rejected concepts with reasons; that second table is more useful than the first.
+- 中文：注意力预算给出算账口径与三档打扰标准（结果可用 / 必须人动 / 真做不了），其余情形一律禁发，附 100 字上限、30 词路由备注与删句检验法。领域模型列十一个概念的定义与规则，另附十二个明确否决的概念及理由，这一栏比概念本身更有用。
+- English: The attention budget supplies a cost ledger and three tiers of interruption (usable result / needs a person / truly impossible), with everything else banned outright, plus the 100-word cap, the 30-word routing note and the delete-a-sentence test. The domain model lists eleven concepts with their rules and twelve explicitly rejected concepts with reasons; that second table is more useful than the first.
 - 中文：授权拆成三层（谁能发起、依据多硬、能到哪为止），准入矩阵按「白名单 × 是否点名」分格，三档放权 `off` / `observe` / `auto` 给出过渡带；工单七阶段按「在等谁」定义，另附并发额度、后台作业上限、结束条件与重启对账清单。
 - English: Authorization splits into three layers (who may start, how strong the basis, how far it may go), the admission matrix keys on allowlist by mention, and the three modes `off` / `observe` / `auto` provide the intermediate band. The seven ticket stages are keyed on who is being waited for, with concurrency slots, background-work limits, completion rules and a restart reconciliation checklist.
 - 中文：提示词部分给出三段可直接改用的模板（沟通规则、任务范围、交付要求），并写明冲突时的优先级：工具强制 > 内置规则 > 命中规则 > 团队段落 > 外部文本。
@@ -18,6 +18,13 @@ All notable changes to the public skill set. Each skill has its own section so c
 - English: Distilled from `dsh-superagent` (MIT), open-sourced by the DeepSeek Harness team on 2026-10-31, and its companion article; no original text was copied. Three adaptations: implementations reworded for Feishu, WeCom and internal business systems; two judgements the originals leave implicit were added (people get their own concurrency slot, a policy change never revokes a granted mandate); prompt discipline was moved from GitHub review threads to both IM and ticket contexts.
 - 中文：新增 `proactive-agent-design/` 四件套（`SKILL.md`、`README.md`、`README.en.md`、`LICENSE`），附 `references/` 六篇与 `.skill-metadata.yaml` 四个示例。根 `README.md` 与 `README.en.md` 的技能数 17 改为 18，工程流程与质量分类 6 改为 7，分类表、目录表、Skills 详情区、仓库结构图、兼容性表同步挂入口。
 - English: Added the four-file set under `proactive-agent-design/` (`SKILL.md`, `README.md`, `README.en.md`, `LICENSE`), with six files under `references/` and four examples in `.skill-metadata.yaml`. Root `README.md` and `README.en.md` moved from 17 to 18 skills and from 6 to 7 in the Engineering Workflow and Quality group; the group table, catalog table, Skills detail section, repository layout diagram and compatibility table are cross-linked.
+
+### 发布后修正
+
+- 中文：修正 `proactive-agent-design` 的概念数量表述。`SKILL.md`、仓库根两份 README 与 `references/02-domain-model.md` 原文均写「八个概念」，而概念表实际列了 11 条（来源、触发、线程、关联、渠道、策略、研判、授权、工单、派工、订阅），三处文案与正文对不上。已统一改为十一个。
+- English: Corrected the concept count in `proactive-agent-design`. `SKILL.md`, both root READMEs and `references/02-domain-model.md` said "eight concepts" while the concept table lists eleven (Source, Trigger, Thread, Correlation, Channel, Policy, Eval, Mandate, Ticket, Assignment, Subscription). All four now read eleven.
+- 中文：这个错误由一次独立的子代理复核发现，不是自查出来的。复核方只读已发布的文件，不读起草过程，所以能看见主笔看不见的东西。记录在此，也算这套方法自身的一个用例。
+- English: The error was caught by an independent sub-agent review rather than a self-check. The reviewer read only the published files, not the drafting history, which is why it saw what the author could not. Noted here as a use case for the method itself.
 
 ### 配图与既有不一致修正
 

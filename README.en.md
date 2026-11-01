@@ -457,7 +457,7 @@ Docs: [中文](./skill-authoring/README.md) · [English](./skill-authoring/READM
 
 **When to use it:** Designing an agent that picks up work on its own, cutting notifications from a noisy one, setting permission boundaries so it cannot touch production, isolating contexts when several tasks run in parallel, making state survive a restart, or choosing an architecture before rolling agents out across teams.
 
-**What is inside:** The six-step flow (attention budget / domain model / three-layer admission / ticket stages / prompt discipline / failure recovery), five rules, six anti-patterns, eight concepts with their rules, twelve rejected concepts, the admission matrix and three modes, the seven-stage table, three ready-to-use prompt sections (communication, ticket scope, delivery requirements), the effect queue and the restart reconciliation checklist.
+**What is inside:** The six-step flow (attention budget / domain model / three-layer admission / ticket stages / prompt discipline / failure recovery), five rules, six anti-patterns, eleven concepts with their rules, twelve rejected concepts, the admission matrix and three modes, the seven-stage table, three ready-to-use prompt sections (communication, ticket scope, delivery requirements), the effect queue and the restart reconciliation checklist.
 
 **Boundaries:** Covers how to build the system, not which work is worth automating (a business call). Does not rewrite prompts (use prompt-optimizer), write skills (skill-authoring) or orchestrate skills inside one task (task-skill-orchestrator). Does not raise model accuracy; it bounds the damage of a wrong call.
 
