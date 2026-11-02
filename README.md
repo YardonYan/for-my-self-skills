@@ -578,6 +578,14 @@ AI 没理解我的意思，帮我把这个需求写清楚。
 
 </details>
 
+## 独立仓库的技能
+
+有几个技能体量够、场景独立，单独开仓维护。它们不在本仓目录里，装法写在各仓自己的 README。
+
+| 技能 | 一句话 | 仓库 |
+|---|---|---|
+| office-ai-workflow | 五步办公流水线：查资料、读文件、理流程、做表格、写汇报，上一步产出是下一步原料 | [YardonYan/office-ai-workflow](https://github.com/YardonYan/office-ai-workflow) |
+
 ## 兼容性
 
 | Skill | 运行依赖 | 平台说明 |
