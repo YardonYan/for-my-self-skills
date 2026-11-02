@@ -52,10 +52,14 @@ AI 每开一个新会话就失忆一次。同一个坑，今天踩完明天还�
 - 提升阈值与提升步骤
 - 从经验抽取新 Skill 的判定标准、流程与质量门槛
 - 多平台接入方式（WorkBuddy / CodeBuddy / Claude Code / Codex CLI / GitHub Copilot），含可选的 Hook 脚本模板
+- `references/issue-playbook.md`：把流水账整理成按症状可查的案例库，含四段格式、标题规则、归册与维护
+- `references/issue-playbook-cases.md`：十条样例，覆盖布局、DOM、异步、检索、构建、合规六类
 
 ## 边界
 
 只管「记录、提升、抽取」这一条链路。正在进行的故障修复走 `self-healing`（若已安装），本 Skill 不承担。纯一次性笔误、无需跨会话记忆的琐事不记。
+
+`references/issue-playbook.md` 讲的是这条链路的下游：记录完不等于查得到，要另做一道手工整理，才轮到长期复用。
 
 ## 安装
 

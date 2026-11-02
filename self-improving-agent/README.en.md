@@ -52,10 +52,12 @@ It also fires when the user says "why is this broken again" or "I told you befor
 - Promotion threshold and promotion steps
 - Criteria, flow and quality gates for extracting a new skill out of a lesson
 - Multi-platform wiring (WorkBuddy / CodeBuddy / Claude Code / Codex CLI / GitHub Copilot), including optional hook script templates
+- `references/issue-playbook.md` — turning the running log into a case library you can search by symptom: four-part format, title rules, filing and upkeep
+- `references/issue-playbook-cases.md` — ten worked samples across layout, DOM, async, retrieval, build and compliance
 
 ## Boundaries
 
-Scoped to the record → promote → extract chain. Fixing an active failure belongs to `self-healing` (if installed). One-off typos with no cross-session value are not logged.
+Scoped to the record → promote → extract chain. `references/issue-playbook.md` covers the downstream step: recording something is not the same as being able to find it later. Fixing an active failure belongs to `self-healing` (if installed). One-off typos with no cross-session value are not logged.
 
 ## Install
 

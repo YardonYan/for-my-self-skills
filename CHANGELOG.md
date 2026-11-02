@@ -2,6 +2,19 @@
 
 All notable changes to the public skill set. Each skill has its own section so changes stay traceable.
 
+## 2026-11-02
+
+### self-improving-agent 补 issue-playbook 分册
+
+- 中文：新增 `self-improving-agent/references/issue-playbook.md`，补上记录之外的另一半：流水账怎么变成按症状能查的案例库。四段格式（现象 / 触发条件 / 修法或绕开 / 适用范围）、标题写症状不写原因、按域归册、维护与去重的判据。
+- English: Added `self-improving-agent/references/issue-playbook.md`, covering the half that recording does not solve: how a running log becomes a case library you can search by symptom. Four-part format (symptom / trigger / fix / scope), titles that state the symptom rather than the cause, domain-based filing, and rules for upkeep and de-duplication.
+- 中文：新增 `references/issue-playbook-cases.md`，十条样例，覆盖布局、DOM、异步、检索、构建、合规六类。每条四段齐全，最后一段写明什么情况下别套用。
+- English: Added `references/issue-playbook-cases.md` with ten worked samples across layout, DOM, async, retrieval, build and compliance. Each carries all four parts, and the last one states when not to apply it.
+- 中文：`self-improving-agent/SKILL.md` 增「从账本到案例库」一节，说明为什么要人工搬运、以及症状标题的判断方法；中英文 README 各补两条「内含」说明与一句边界。
+- English: `self-improving-agent/SKILL.md` gained a section on going from ledger to case library, explaining why the transfer is manual and how to judge a symptom-first title; both READMEs gained two entries under What's inside and one boundary line.
+- 中文：案例素材取自实际项目中的排错记录，已去除项目名、内部代号与业务上下文，只保留可跨项目复用的部分。
+- English: The cases come from real debugging records; project names, internal codenames and business context were stripped, leaving only what transfers across projects.
+
 ## 2026-11-01
 
 ### proactive-agent-design 新增（第 18 个技能）
