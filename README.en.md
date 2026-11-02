@@ -74,7 +74,7 @@ Own how the work gets done and whether it is right. Requirement-to-design flow, 
 | [merge-dev-docs](./merge-dev-docs/) | Merge two sets of dev docs by adjudicating conflicts, not summarizing | `documentation` `conflict-matrix` `adr` | [中文](./merge-dev-docs/README.md) · [EN](./merge-dev-docs/README.en.md) |
 | [skill-authoring](./skill-authoring/) | Research and distillation for building skills: six lanes, triple filter, failure fallback table | `skill-authoring` `research` `distillation` `quality-gate` | [中文](./skill-authoring/README.md) · [EN](./skill-authoring/README.en.md) |
 | [proactive-agent-design](./proactive-agent-design/) | Six-step system design for proactive agents: attention budget, three-layer admission, ticket stages | `proactive-agent` `agent-architecture` `human-attention` | [中文](./proactive-agent-design/README.md) · [EN](./proactive-agent-design/README.en.md) |
-| [self-improving-agent](./self-improving-agent/) | Turn corrections, failures and knowledge gaps into project rules or a new skill | `learnings` `memory` `retrospective` | [中文](./self-improving-agent/README.md) · [EN](./self-improving-agent/README.en.md) |
+| [self-improving-agent](./self-improving-agent/) | Turn corrections, failures and knowledge gaps into project rules, a new skill, or a searchable case library | `learnings` `memory` `retrospective` | [中文](./self-improving-agent/README.md) · [EN](./self-improving-agent/README.en.md) |
 
 ### Writing and Expression
 

@@ -74,7 +74,7 @@
 | [merge-dev-docs](./merge-dev-docs/) | 两套开发文档合并：裁决冲突而不是摘要融合 | `documentation` `conflict-matrix` `adr` | [中文](./merge-dev-docs/README.md) · [EN](./merge-dev-docs/README.en.md) |
 | [skill-authoring](./skill-authoring/) | 造 Skill 的调研与提炼：六路调研、三重验证、失败降级表 | `skill-authoring` `research` `distillation` `quality-gate` | [中文](./skill-authoring/README.md) · [EN](./skill-authoring/README.en.md) |
 | [proactive-agent-design](./proactive-agent-design/) | 主动型 Agent 的六步系统设计：注意力预算、三层准入、工单状态机 | `proactive-agent` `agent-architecture` `human-attention` | [中文](./proactive-agent-design/README.md) · [EN](./proactive-agent-design/README.en.md) |
-| [self-improving-agent](./self-improving-agent/) | 把纠正、报错与知识缺口沉淀成项目规则或新 Skill | `learnings` `memory` `retrospective` | [中文](./self-improving-agent/README.md) · [EN](./self-improving-agent/README.en.md) |
+| [self-improving-agent](./self-improving-agent/) | 把纠正、报错与知识缺口沉淀成项目规则、新 Skill 或可检索的案例库 | `learnings` `memory` `retrospective` | [中文](./self-improving-agent/README.md) · [EN](./self-improving-agent/README.en.md) |
 
 ### 写作与表达
 
